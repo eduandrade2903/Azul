@@ -1,0 +1,9 @@
+services:
+  portfolio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: eduardo-portfolio
+    ports:
+      - "${APP_PORT:-8090}:8090"
+    restart: unless-stopped
