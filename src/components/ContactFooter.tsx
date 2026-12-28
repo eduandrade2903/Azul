@@ -1,17 +1,22 @@
 import { useState } from 'react';
 import { Check, Container, Copy, ExternalLink, Github, Linkedin, MessageCircle } from 'lucide-react';
-import { PROFILE } from '../data/portfolio';
+import { CONTACT_INFO, Lang, PORTFOLIO_DATA } from '../data/portfolio';
 
-export function ContactFooter() {
+interface ContactFooterProps {
+  lang: Lang;
+}
+
+export function ContactFooter({ lang }: ContactFooterProps) {
   const [copied, setCopied] = useState(false);
+  const { profile, ui } = PORTFOLIO_DATA[lang];
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(PROFILE.contact.email);
+      await navigator.clipboard.writeText(CONTACT_INFO.email);
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
     } catch {
-      window.location.href = `mailto:${PROFILE.contact.email}`;
+      window.location.href = `mailto:${CONTACT_INFO.email}`;
     }
   };
 
@@ -21,60 +26,66 @@ export function ContactFooter() {
         <div className="container">
           <div className="card contact-card">
             <div>
-              <span className="section-eyebrow">// 06. Contato</span>
-              <h2 className="section-title" style={{ maxWidth: '700px' }}>
-                {PROFILE.contact.cta}
-              </h2>
+              <h2 className="section-title contact-heading">{profile.contactCta}</h2>
             </div>
 
             <div className="contact-links">
-              <button type="button" className="contact-channel" onClick={handleCopyEmail}>
+              <button
+                type="button"
+                className="contact-channel"
+                onClick={handleCopyEmail}
+                aria-live="polite"
+              >
                 <div>
-                  <span className="contact-channel-label">E-mail (clique para copiar)</span>
+                  <span className="contact-channel-label">{ui.emailLabel}</span>
                   <span className="contact-channel-value">
-                    {copied ? 'Copiado para área de transferência!' : PROFILE.contact.email}
+                    {copied ? ui.emailCopied : CONTACT_INFO.email}
                   </span>
                 </div>
-                {copied ? <Check size={17} color="var(--accent-emerald)" /> : <Copy size={17} />}
+                {copied ? (
+                  <Check size={17} color="var(--accent-emerald)" aria-hidden="true" />
+                ) : (
+                  <Copy size={17} aria-hidden="true" />
+                )}
               </button>
 
               <a
-                href={PROFILE.contact.linkedin}
+                href={CONTACT_INFO.linkedin}
                 target="_blank"
                 rel="noreferrer"
                 className="contact-channel"
               >
                 <div>
                   <span className="contact-channel-label">LinkedIn</span>
-                  <span className="contact-channel-value">/in/eduardo-de-andrade</span>
+                  <span className="contact-channel-value">{CONTACT_INFO.linkedinDisplay}</span>
                 </div>
-                <Linkedin size={17} />
+                <Linkedin size={17} aria-hidden="true" />
               </a>
 
               <a
-                href={PROFILE.contact.github}
+                href={CONTACT_INFO.github}
                 target="_blank"
                 rel="noreferrer"
                 className="contact-channel"
               >
                 <div>
                   <span className="contact-channel-label">GitHub</span>
-                  <span className="contact-channel-value">@eduandrade2903</span>
+                  <span className="contact-channel-value">{CONTACT_INFO.githubDisplay}</span>
                 </div>
-                <Github size={17} />
+                <Github size={17} aria-hidden="true" />
               </a>
 
               <a
-                href={PROFILE.contact.whatsappUrl}
+                href={CONTACT_INFO.whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="contact-channel"
               >
                 <div>
-                  <span className="contact-channel-label">WhatsApp / Telefone</span>
-                  <span className="contact-channel-value">{PROFILE.contact.whatsappDisplay}</span>
+                  <span className="contact-channel-label">{ui.whatsappLabel}</span>
+                  <span className="contact-channel-value">{CONTACT_INFO.whatsappDisplay}</span>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+                <div className="contact-icon-pair" aria-hidden="true">
                   <MessageCircle size={17} />
                   <ExternalLink size={13} />
                 </div>
@@ -87,12 +98,12 @@ export function ContactFooter() {
       <footer className="site-footer">
         <div className="container footer-inner">
           <span>
-            © {new Date().getFullYear()} {PROFILE.name}. Todos os direitos reservados.
+            © {new Date().getFullYear()} {profile.name}. {ui.rightsReserved}
           </span>
 
           <div className="infra-seal">
             <Container size={15} color="var(--accent-emerald)" aria-hidden="true" />
-            <span>{PROFILE.footerSeal}</span>
+            <span>{profile.footerSeal}</span>
           </div>
         </div>
       </footer>

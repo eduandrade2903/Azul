@@ -1,25 +1,30 @@
 import { useState } from 'react';
-import { ExternalLink, Github, Lock, Network } from 'lucide-react';
-import { PROJECTS, ProjectItem } from '../data/portfolio';
+import { ExternalLink, Github, Lock, Network, Play } from 'lucide-react';
+import { Lang, PORTFOLIO_DATA, ProjectItem } from '../data/portfolio';
 import { ArchitectureModal } from './ArchitectureModal';
 
-export function ProjectsSection() {
+interface ProjectsSectionProps {
+  lang: Lang;
+}
+
+export function ProjectsSection({ lang }: ProjectsSectionProps) {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const { projects, ui } = PORTFOLIO_DATA[lang];
 
   return (
     <section id="projetos" className="section">
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">// 04. Projetos em Destaque</span>
-          <h2 className="section-title">Estudos de Caso &amp; Arquitetura</h2>
-          <p className="section-subtitle">
-            Sistemas corporativos em produção (código privado com diagrama de arquitetura e simulação interativa) e projetos open source/acadêmicos.
-          </p>
+          <h2 className="section-title">{ui.projectsTitle}</h2>
+          <p className="section-subtitle">{ui.projectsSubtitle}</p>
         </div>
 
         <div className="grid-2">
-          {PROJECTS.map((project) => (
-            <article key={project.id} className="card project-card">
+          {projects.map((project, index) => (
+            <article
+              key={project.id}
+              className={`card project-card ${index === 0 ? 'featured' : ''}`}
+            >
               <div>
                 <div className="project-top">
                   <div>
@@ -29,9 +34,11 @@ export function ProjectsSection() {
                     <h3 className="card-title">{project.title}</h3>
                   </div>
 
-                  <span className={`project-badge ${project.visibility}`}>
-                    {project.visibility === 'corporate' ? (
+                  <span className={`project-badge ${project.badgeType}`}>
+                    {project.badgeType === 'corporate' ? (
                       <Lock size={12} aria-hidden="true" />
+                    ) : project.badgeType === 'demo' ? (
+                      <Play size={12} aria-hidden="true" />
                     ) : (
                       <Github size={12} aria-hidden="true" />
                     )}
@@ -54,12 +61,12 @@ export function ProjectsSection() {
                   <div className="project-details">
                     {project.problem && (
                       <div>
-                        <strong>O Problema:</strong> {project.problem}
+                        <strong>{ui.problemLabel}</strong> {project.problem}
                       </div>
                     )}
                     {project.solution && (
                       <div>
-                        <strong>A Solução:</strong> {project.solution}
+                        <strong>{ui.solutionLabel}</strong> {project.solution}
                       </div>
                     )}
                   </div>
@@ -67,7 +74,7 @@ export function ProjectsSection() {
 
                 <div className="project-details">
                   <div>
-                    <strong>Impacto:</strong> {project.impact}
+                    <strong>{ui.impactLabel}</strong> {project.impact}
                   </div>
                 </div>
               </div>
@@ -90,7 +97,9 @@ export function ProjectsSection() {
                     >
                       <Network size={14} aria-hidden="true" />
                       <span>
-                        {project.demoType === 'batch-hr' ? 'Ver Arquitetura' : 'Ver Arquitetura & Demo'}
+                        {project.demoType === 'batch-hr'
+                          ? ui.viewArchitecture
+                          : ui.viewArchitectureDemo}
                       </span>
                     </button>
                   )}
@@ -103,7 +112,7 @@ export function ProjectsSection() {
                       className="btn btn-secondary btn-sm"
                     >
                       <Github size={14} aria-hidden="true" />
-                      <span>Repositório GitHub</span>
+                      <span>{ui.githubRepo}</span>
                       <ExternalLink size={13} aria-hidden="true" />
                     </a>
                   )}
@@ -114,7 +123,11 @@ export function ProjectsSection() {
         </div>
       </div>
 
-      <ArchitectureModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      <ArchitectureModal
+        project={selectedProject}
+        lang={lang}
+        onClose={() => setSelectedProject(null)}
+      />
     </section>
   );
 }

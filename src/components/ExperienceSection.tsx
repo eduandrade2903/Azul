@@ -1,26 +1,27 @@
 import { GraduationCap } from 'lucide-react';
-import { EDUCATION, EXPERIENCES } from '../data/portfolio';
+import { Lang, PORTFOLIO_DATA } from '../data/portfolio';
 
-export function ExperienceSection() {
+interface ExperienceSectionProps {
+  lang: Lang;
+}
+
+export function ExperienceSection({ lang }: ExperienceSectionProps) {
+  const { experiences, education, ui } = PORTFOLIO_DATA[lang];
+
   return (
     <section id="experiencia" className="section">
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">// 05. Experiência Profissional &amp; Formação</span>
-          <h2 className="section-title">Trajetória em Tecnologia &amp; Operações</h2>
-          <p className="section-subtitle">
-            Evolução contínua de suporte de infraestrutura N1/N2 e logística hospitalar até o desenvolvimento full-stack e containerização.
-          </p>
+          <h2 className="section-title">{ui.experienceTitle}</h2>
+          <p className="section-subtitle">{ui.experienceSubtitle}</p>
         </div>
 
         <div className="timeline">
-          {EXPERIENCES.map((exp) => (
+          {experiences.map((exp) => (
             <article key={exp.id} className={`card timeline-item ${exp.current ? 'current' : ''}`}>
               <span className="timeline-dot" aria-hidden="true" />
               <div className="timeline-period">{exp.period}</div>
-              <h3 className="card-title" style={{ marginBottom: '0.2rem' }}>
-                {exp.role}
-              </h3>
+              <h3 className="timeline-role">{exp.role}</h3>
               <div className="timeline-company">{exp.company}</div>
               <ul className="timeline-bullets">
                 {exp.bullets.map((bullet, idx) => (
@@ -32,18 +33,14 @@ export function ExperienceSection() {
         </div>
 
         <div className="edu-grid">
-          {EDUCATION.map((item) => (
+          {education.map((item) => (
             <div key={item.title} className="card">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--accent-blue)', marginBottom: '0.45rem', fontFamily: 'var(--font-mono)', fontSize: '0.75rem' }}>
+              <div className="edu-meta">
                 <GraduationCap size={16} aria-hidden="true" />
                 <span>{item.detail}</span>
               </div>
-              <h3 className="card-title" style={{ fontSize: '0.96rem', marginBottom: '0.25rem' }}>
-                {item.title}
-              </h3>
-              <p className="card-text" style={{ fontSize: '0.84rem' }}>
-                {item.institution}
-              </p>
+              <h3 className="edu-title">{item.title}</h3>
+              <p className="edu-institution">{item.institution}</p>
             </div>
           ))}
         </div>
